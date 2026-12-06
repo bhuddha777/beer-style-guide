@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beer Style Guide</title>
+<style>
+  :root{
+    --bg:#f6f1e7; --card:#fffdf8; --ink:#2b2118; --muted:#7a6a58; --line:#e4d9c6;
+    --accent:#b5651d; --accent-soft:#f3e2cc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1a1510; --card:#241d16; --ink:#f1e8da; --muted:#b09d86; --line:#3a2f24; --accent:#e0913f; --accent-soft:#3a2a1a; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{padding:28px 20px 8px;max-width:920px;margin:0 auto;display:flex;gap:16px;align-items:flex-start}
+  header .titles{flex:1}
+  h1{margin:0;font-size:1.6rem;letter-spacing:-.01em}
+  header p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none;margin-top:4px}
+  .lang button{border:0;background:none;color:var(--muted);font:inherit;font-size:.82rem;font-weight:600;padding:6px 12px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  main{max-width:920px;margin:0 auto;padding:12px 20px 60px}
+  .search{position:relative}
+  .search input{width:100%;font-size:1.1rem;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:none}
+  .search input:focus{border-color:var(--accent)}
+  .suggest{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:360px;overflow:auto;display:none}
+  .suggest.open{display:block}
+  .suggest button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 14px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+  .suggest button:hover,.suggest button.active{background:var(--accent-soft)}
+  .num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);min-width:2.6em}
+  .cat{color:var(--muted);font-size:.85rem;margin-left:auto;text-align:right}
+  .dot{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+  .hint{color:var(--muted);font-size:.88rem;margin:10px 2px 0}
+  .empty{margin-top:28px;color:var(--muted);text-align:center}
+  article{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .head{display:flex;gap:18px;align-items:center}
+  .glass{width:56px;height:76px;flex:none;border-radius:4px 4px 12px 12px;border:2px solid rgba(0,0,0,.2);position:relative;overflow:hidden}
+  .glass::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:#fbf6ea;border-bottom:1px solid rgba(0,0,0,.1)}
+  .head h2{margin:0;font-size:1.5rem}
+  .head .sub{color:var(--muted);font-size:.92rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0 8px}
+  .stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .stat .v{font-weight:600;font-size:1.05rem;font-variant-numeric:tabular-nums}
+  .bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;position:relative}
+  .bar span{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:3px}
+  .srmbar span{background:none}
+  section{margin-top:18px}
+  section h3{margin:0 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+  section p{margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tags span{font-size:.78rem;background:var(--accent-soft);padding:3px 9px;border-radius:999px}
+  .copy{margin-left:auto;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+  footer{color:var(--muted);font-size:.8rem;text-align:center;padding:0 20px 30px}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <div class="titles">
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="en" aria-pressed="false">EN</button>
+    <button data-lang="pt" aria-pressed="false">PT</button>
+  </div>
+</header>
+<main>
+  <div class="search">
+    <input id="q" type="text" autocomplete="off" autofocus>
+    <div id="suggest" class="suggest" role="listbox"></div>
+  </div>
+  <div class="hint" id="hint"></div>
+  <div id="out"></div>
+</main>
+<footer id="footer"></footer>
+
+<script id="data-en" type="application/json">__DATA_EN__</script>
+<script id="data-pt" type="application/json">__DATA_PT__</script>
+<script>
+// Base data (English, full records) and the Portuguese overlay (translated text fields keyed by style number).
+const STYLES = JSON.parse(document.getElementById('data-en').textContent);
+const PT = JSON.parse(document.getElementById('data-pt').textContent);
+
+const norm = s => (s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+// Search key covers both languages so "trigo" and "wheat" both find a style regardless of UI language.
+STYLES.forEach(s => {
+  const p = PT[s.number] || {};
+  s._key = norm(`${s.number} ${s.name} ${s.category} ${p.category||''} ${s.tags||''}`);
+});
+
+const UI = {
+  en: {
+    title: '🍺 Beer Style Guide',
+    intro: 'Type a style name or number (e.g. <em>IPA</em>, <em>stout</em>, <em>21A</em>) to see its full description.',
+    placeholder: 'Type a style…', aria: 'Beer style',
+    none: 'No style selected.', notFound: 'No style found.',
+    found: n => `${n} style(s) found — Enter opens the first.`,
+    category: 'Category', noStats: 'No numeric parameters for this style.',
+    copy: 'Copy', copied: 'Copied ✓', copyTitle: 'Copy description',
+    footer: 'Data: <a href="https://www.bjcp.org/" target="_blank" rel="noopener">BJCP 2021 Style Guidelines</a> © BJCP, Inc. · Works offline, single HTML file',
+    labels: {
+      overallimpression:'Overall impression', aroma:'Aroma', appearance:'Appearance', flavor:'Flavor',
+      mouthfeel:'Mouthfeel', comments:'Comments', history:'History',
+      characteristicingredients:'Characteristic ingredients', stylecomparison:'Style comparison',
+      entryinstructions:'Entry instructions', currentlydefinedtypes:'Currently defined types',
+      strengthclassifications:'Strength classifications', commercialexamples:'Commercial examples'
+    }
+  },
+  pt: {
+    title: '🍺 Guia de Estilos de Cerveja',
+    intro: 'Digite o nome ou o número do estilo (ex.: <em>IPA</em>, <em>stout</em>, <em>21A</em>) e veja a descrição completa.',
+    placeholder: 'Escreva o estilo…', aria: 'Estilo de cerveja',
+    none: 'Nenhum estilo selecionado.', notFound: 'Nenhum estilo encontrado.',
+    found: n => `${n} estilo(s) encontrado(s) — Enter abre o primeiro.`,
+    category: 'Categoria', noStats: 'Sem parâmetros numéricos para este estilo.',
+    copy: 'Copiar', copied: 'Copiado ✓', copyTitle: 'Copiar descrição',
+    footer: 'Dados: <a href="https://www.bjcp.org/" target="_blank" rel="noopener">BJCP 2021 Style Guidelines</a> © BJCP, Inc. (tradução não oficial) · Funciona offline, arquivo HTML único',
+    labels: {
+      overallimpression:'Impressão geral', aroma:'Aroma', appearance:'Aparência', flavor:'Sabor',
+      mouthfeel:'Sensação na boca', comments:'Comentários', history:'História',
+      characteristicingredients:'Ingredientes característicos', stylecomparison:'Comparação com outros estilos',
+      entryinstructions:'Instruções de inscrição', currentlydefinedtypes:'Tipos definidos',
+      strengthclassifications:'Classificações de força', commercialexamples:'Exemplos comerciais'
+    }
+  }
+};
+
+const stored = localStorage.getItem('bsg-lang');
+let lang = stored || ((navigator.language||'').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+const t = () => UI[lang];
+// Returns a text field in the current language, falling back to English.
+const field = (s, k) => (lang === 'pt' && PT[s.number] && PT[s.number][k]) || s[k];
+
+const SRM = ['#FFE699','#FFD878','#FFCA5A','#FFBF42','#FBB123','#F8A600','#F39C00','#EA8F00','#E58500','#DE7C00','#D77200','#CF6900','#CB6200','#C35900','#BB5100','#B54C00','#B04500','#A63E00','#A13700','#9B3200','#952D00','#8E2900','#882300','#821E00','#7B1A00','#771900','#701400','#6A0E00','#660D00','#5E0B00','#5A0A02','#600903','#520907','#4C0505','#470606','#440607','#3F0708','#3B0607','#3A070B','#36080A'];
+const srmColor = v => SRM[Math.max(0, Math.min(SRM.length-1, Math.round(+v)-1))] || '#ccc';
+
+const q = document.getElementById('q'), sug = document.getElementById('suggest'),
+      out = document.getElementById('out'), hint = document.getElementById('hint');
+let results = [], active = -1, current = null;
+
+function search(text){
+  const tq = norm(text); if(!tq) return [];
+  const words = tq.split(/\s+/);
+  return STYLES.map(s => {
+    const n = norm(s.name), num = norm(s.number);
+    let score = 0;
+    if (num === tq) score = 1000;
+    else if (n === tq) score = 900;
+    else if (n.startsWith(tq)) score = 700;
+    else if (n.includes(tq)) score = 500;
+    else if (words.every(w => s._key.includes(w))) score = 300;
+    else return null;
+    return {s, score: score - n.length/100};
+  }).filter(Boolean).sort((a,b)=>b.score-a.score).map(r=>r.s);
+}
+
+function renderSuggest(){
+  if(!results.length){ sug.classList.remove('open'); hint.textContent = q.value.trim() ? t().notFound : ''; return; }
+  hint.textContent = t().found(results.length);
+  sug.innerHTML = results.slice(0,30).map((s,i)=>`
+    <button role="option" data-i="${i}" class="${i===active?'active':''}">
+      <span class="dot" style="background:${srmColor((+s.srmmin + +s.srmmax)/2)}"></span>
+      <span class="num">${s.number}</span><span>${esc(s.name)}</span><span class="cat">${esc(field(s,'category'))}</span>
+    </button>`).join('');
+  sug.classList.add('open');
+}
+
+function range(k, s, lo, hi, fmt){
+  const a = parseFloat(s[k+'min']), b = parseFloat(s[k+'max']);
+  if (isNaN(a)) return '';
+  const f = fmt || (x=>x);
+  const L = (Math.max(lo,a)-lo)/(hi-lo)*100, W = Math.max(2,(Math.min(hi,b)-Math.max(lo,a))/(hi-lo)*100);
+  const bar = k==='srm'
+    ? `<div class="bar srmbar" style="background:linear-gradient(90deg,${SRM.join(',')})"><span style="left:${L}%;width:${W}%;outline:2px solid var(--ink);border-radius:3px"></span></div>`
+    : `<div class="bar"><span style="left:${L}%;width:${W}%"></span></div>`;
+  return { a:f(a), b:f(b), bar };
+}
+
+function show(s){
+  current = s;
+  sug.classList.remove('open'); q.value = `${s.number} ${s.name}`; hint.textContent='';
+  history.replaceState(null,'','#'+encodeURIComponent(s.number));
+  const L = t().labels;
+  const st = [
+    ['OG', range('og',s,1.020,1.130,x=>x.toFixed(3))],
+    ['FG', range('fg',s,0.995,1.045,x=>x.toFixed(3))],
+    ['ABV', range('abv',s,0,15,x=>x+'%')],
+    ['IBU', range('ibu',s,0,120)],
+    ['SRM', range('srm',s,1,40)],
+  ].filter(([,r])=>r).map(([k,r])=>`<div class="stat"><div class="k">${k}</div><div class="v">${r.a} – ${r.b}</div>${r.bar}</div>`).join('');
+  const keys = Object.keys(L).filter(k => { const v = field(s,k); return v && v.trim() && v.trim() !== '-'; });
+  const sections = keys.map(k=>`<section><h3>${L[k]}</h3><p>${esc(field(s,k))}</p></section>`).join('');
+  const tags = (s.tags||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
+  out.innerHTML = `<article>
+    <div class="head">
+      <div class="glass" style="background:linear-gradient(90deg,${srmColor(s.srmmin)},${srmColor(s.srmmax)})"></div>
+      <div><h2>${esc(s.name)}</h2><div class="sub">${s.number} · ${t().category} ${s.categorynumber}: ${esc(field(s,'category'))}</div></div>
+      <button class="copy" id="copy" title="${t().copyTitle}">${t().copy}</button>
+    </div>
+    ${st ? `<div class="stats">${st}</div>` : `<p class="hint">${t().noStats}</p>`}
+    ${sections}
+    ${tags ? `<div class="tags">${tags}</div>` : ''}
+  </article>`;
+  document.getElementById('copy').onclick = () => {
+    const txt = [`${s.number} ${s.name} (${field(s,'category')})`,
+      s.ogmin ? `OG ${s.ogmin}-${s.ogmax} | FG ${s.fgmin}-${s.fgmax} | ABV ${s.abvmin}-${s.abvmax}% | IBU ${s.ibumin}-${s.ibumax} | SRM ${s.srmmin}-${s.srmmax}` : '',
+      ...keys.map(k=>`${L[k]}: ${field(s,k)}`)].filter(Boolean).join('\n\n');
+    navigator.clipboard.writeText(txt).then(()=>{ const b=document.getElementById('copy'); b.textContent=t().copied; setTimeout(()=>b.textContent=t().copy,1500); });
+  };
+}
+function esc(x){ return String(x).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function applyLang(next){
+  lang = next; localStorage.setItem('bsg-lang', lang);
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.title = t().title.replace(/^\S+\s/, '');
+  document.getElementById('title').textContent = t().title;
+  document.getElementById('intro').innerHTML = t().intro;
+  document.getElementById('footer').innerHTML = t().footer;
+  q.placeholder = t().placeholder; q.setAttribute('aria-label', t().aria);
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  if (current) show(current); else out.innerHTML = `<div class="empty">${t().none}</div>`;
+  if (sug.classList.contains('open')) renderSuggest();
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => applyLang(b.dataset.lang));
+
+q.addEventListener('input', ()=>{ results = search(q.value); active = results.length?0:-1; renderSuggest(); });
+q.addEventListener('focus', ()=>{ if(results.length) renderSuggest(); });
+q.addEventListener('keydown', e=>{
+  if(e.key==='ArrowDown'){ active=Math.min(active+1,Math.min(results.length,30)-1); renderSuggest(); e.preventDefault(); }
+  else if(e.key==='ArrowUp'){ active=Math.max(active-1,0); renderSuggest(); e.preventDefault(); }
+  else if(e.key==='Enter' && results[active]) show(results[active]);
+  else if(e.key==='Escape') sug.classList.remove('open');
+});
+sug.addEventListener('mousedown', e=>{ const b=e.target.closest('button'); if(b){ e.preventDefault(); show(results[+b.dataset.i]); } });
+document.addEventListener('click', e=>{ if(!e.target.closest('.search')) sug.classList.remove('open'); });
+
+applyLang(lang);
+const h = decodeURIComponent(location.hash.slice(1));
+if(h){ const s = STYLES.find(x=>norm(x.number)===norm(h)); if(s) show(s); }
+</script>
+</body>
+</html>
