@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beer Style Guide</title>
+<meta name="theme-color" content="#b5651d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Beer Styles">
 <style>
   :root{
     --bg:#f6f1e7; --card:#fffdf8; --ink:#2b2118; --muted:#7a6a58; --line:#e4d9c6;
@@ -291,6 +297,10 @@ document.addEventListener('click', e=>{ if(!e.target.closest('.search')) sug.cla
 applyLang(lang);
 const h = decodeURIComponent(location.hash.slice(1));
 if(h){ const s = STYLES.find(x=>norm(x.number)===norm(h)); if(s) show(s); }
+</script>
+<script>
+// Installable web app: register the offline cache when served over http(s), not inside the native shell.
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
