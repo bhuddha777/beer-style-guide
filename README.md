@@ -28,7 +28,7 @@ data/styles.pt-BR.json   Portuguese overlay: translated text fields keyed by sty
 data/recipes.json        Reference BeerSmith recipe per style (link, rating, vitals, author)
 data/references.json     Reference commercial beers per style (classic + Brazilian)
 src/template.html        App source (HTML/CSS/JS)
-build.js                 Embeds both data files into the template → index.html
+build.js                 Embeds all data files into the template → index.html
 ```
 
 Requires Node.js (any recent version), no dependencies:
