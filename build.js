@@ -16,7 +16,9 @@ if (missing.length) console.warn(`Warning: no Portuguese text for ${missing.join
 
 const html = read('src/template.html')
   .replace('__DATA_EN__', () => embed('data/styles.en.json'))
-  .replace('__DATA_PT__', () => embed('data/styles.pt-BR.json'));
+  .replace('__DATA_PT__', () => embed('data/styles.pt-BR.json'))
+  .replace('__DATA_RECIPES__', () => embed('data/recipes.json'))
+  .replace('__DATA_REFS__', () => embed('data/references.json'));
 
 fs.writeFileSync(path.join(root, 'index.html'), html);
 console.log(`index.html written: ${en.length} styles, ${(html.length / 1024).toFixed(0)} KB`);

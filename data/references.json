@@ -1,0 +1,791 @@
+{
+  "7B": {
+    "reference": {
+      "name": "Füchschen Alt",
+      "country": "DE"
+    },
+    "brazilian": [
+      "Cervejaria Bamberg Altbier"
+    ]
+  },
+  "31A": {
+    "reference": {
+      "name": "Rogue Morimoto Soba Ale",
+      "country": "US"
+    },
+    "brazilian": [
+      "Colorado Cauim"
+    ]
+  },
+  "31B": {
+    "reference": {
+      "name": "Bell's Hopslam",
+      "country": "US"
+    },
+    "brazilian": [
+      "Colorado Appia"
+    ]
+  },
+  "19A": {
+    "reference": {
+      "name": "Anderson Valley Boont Amber Ale",
+      "country": "US"
+    }
+  },
+  "22C": {
+    "reference": {
+      "name": "Anchor Old Foghorn",
+      "country": "US"
+    }
+  },
+  "19C": {
+    "reference": {
+      "name": "Big Sky Moose Drool Brown Ale",
+      "country": "US"
+    }
+  },
+  "21A": {
+    "reference": {
+      "name": "Bell's Two Hearted Ale",
+      "country": "US"
+    },
+    "brazilian": [
+      "Seasons Green Cow IPA"
+    ]
+  },
+  "1B": {
+    "reference": {
+      "name": "Budweiser",
+      "country": "US"
+    },
+    "brazilian": [
+      "Brahma Chopp",
+      "Skol"
+    ]
+  },
+  "1A": {
+    "reference": {
+      "name": "Bud Light",
+      "country": "US"
+    }
+  },
+  "18B": {
+    "reference": {
+      "name": "Deschutes Mirror Pond Pale Ale",
+      "country": "US"
+    },
+    "brazilian": [
+      "Way Beer American Pale Ale",
+      "Eisenbahn Pale Ale"
+    ]
+  },
+  "20A": {
+    "reference": {
+      "name": "Deschutes Black Butte Porter",
+      "country": "US"
+    }
+  },
+  "20B": {
+    "reference": {
+      "name": "Sierra Nevada Stout",
+      "country": "US"
+    }
+  },
+  "22B": {
+    "reference": {
+      "name": "Arrogant Bastard Ale",
+      "country": "US"
+    }
+  },
+  "1D": {
+    "reference": {
+      "name": "Bell's Oberon",
+      "country": "US"
+    }
+  },
+  "12B": {
+    "reference": {
+      "name": "Coopers Sparkling Ale",
+      "country": "AU"
+    }
+  },
+  "30B": {
+    "reference": {
+      "name": "Dogfish Head Punkin Ale",
+      "country": "US"
+    }
+  },
+  "9C": {
+    "reference": {
+      "name": "Baltika 6 Porter",
+      "country": "RU"
+    }
+  },
+  "25A": {
+    "reference": {
+      "name": "Leffe Blond",
+      "country": "BE"
+    }
+  },
+  "26D": {
+    "reference": {
+      "name": "Rochefort 10",
+      "country": "BE"
+    },
+    "brazilian": [
+      "Wäls Quadruppel"
+    ]
+  },
+  "26B": {
+    "reference": {
+      "name": "Westmalle Dubbel",
+      "country": "BE"
+    },
+    "brazilian": [
+      "Wäls Dubbel"
+    ]
+  },
+  "25C": {
+    "reference": {
+      "name": "Duvel",
+      "country": "BE"
+    },
+    "brazilian": [
+      "Eisenbahn Strong Golden Ale"
+    ]
+  },
+  "24B": {
+    "reference": {
+      "name": "De Koninck Bolleke",
+      "country": "BE"
+    }
+  },
+  "26A": {
+    "reference": {
+      "name": "Westmalle Extra",
+      "country": "BE"
+    }
+  },
+  "26C": {
+    "reference": {
+      "name": "Westmalle Tripel",
+      "country": "BE"
+    },
+    "brazilian": [
+      "Wäls Tripel"
+    ]
+  },
+  "23A": {
+    "reference": {
+      "name": "Berliner Berg Berliner Weisse",
+      "country": "DE"
+    }
+  },
+  "11B": {
+    "reference": {
+      "name": "Fuller's London Pride",
+      "country": "GB"
+    }
+  },
+  "24C": {
+    "reference": {
+      "name": "Jenlain Ambrée",
+      "country": "FR"
+    }
+  },
+  "18A": {
+    "reference": {
+      "name": "Firestone Walker 805",
+      "country": "US"
+    }
+  },
+  "28A": {
+    "reference": {
+      "name": "Russian River Sanctification",
+      "country": "US"
+    }
+  },
+  "13B": {
+    "reference": {
+      "name": "Newcastle Brown Ale",
+      "country": "GB"
+    }
+  },
+  "12A": {
+    "reference": {
+      "name": "Hop Back Summer Lightning",
+      "country": "GB"
+    }
+  },
+  "17A": {
+    "reference": {
+      "name": "Fuller's 1845",
+      "country": "GB"
+    }
+  },
+  "19B": {
+    "reference": {
+      "name": "Anchor Steam",
+      "country": "US"
+    }
+  },
+  "32A": {
+    "reference": {
+      "name": "Alaskan Smoked Porter",
+      "country": "US"
+    }
+  },
+  "34A": {
+    "reference": {
+      "name": "Orval",
+      "country": "BE"
+    }
+  },
+  "1C": {
+    "reference": {
+      "name": "Genesee Cream Ale",
+      "country": "US"
+    }
+  },
+  "3C": {
+    "reference": {
+      "name": "Kozel Semi-Dark",
+      "country": "CZ"
+    }
+  },
+  "3D": {
+    "reference": {
+      "name": "Budvar tmavý ležák",
+      "country": "CZ"
+    }
+  },
+  "3A": {
+    "reference": {
+      "name": "Bernard světlé pivo 10",
+      "country": "CZ"
+    }
+  },
+  "3B": {
+    "reference": {
+      "name": "Pilsner Urquell",
+      "country": "CZ"
+    }
+  },
+  "13A": {
+    "reference": {
+      "name": "Greene King XX Mild",
+      "country": "GB"
+    }
+  },
+  "9A": {
+    "reference": {
+      "name": "Paulaner Salvator",
+      "country": "DE"
+    }
+  },
+  "22A": {
+    "reference": {
+      "name": "Russian River Pliny the Elder",
+      "country": "US"
+    },
+    "brazilian": [
+      "Bodebrown Perigosa",
+      "Colorado Vixnu"
+    ]
+  },
+  "6C": {
+    "reference": {
+      "name": "Einbecker Ur-Bock Dunkel",
+      "country": "DE"
+    },
+    "brazilian": [
+      "Kaiser Bock"
+    ]
+  },
+  "10B": {
+    "reference": {
+      "name": "Franziskaner Hefe-Weisse Dunkel",
+      "country": "DE"
+    }
+  },
+  "9B": {
+    "reference": {
+      "name": "Kulmbacher Eisbock",
+      "country": "DE"
+    }
+  },
+  "17D": {
+    "reference": {
+      "name": "Fuller's Golden Pride",
+      "country": "GB"
+    }
+  },
+  "12C": {
+    "reference": {
+      "name": "Marston's Old Empire IPA",
+      "country": "GB"
+    }
+  },
+  "13C": {
+    "reference": {
+      "name": "Fuller's London Porter",
+      "country": "GB"
+    }
+  },
+  "34C": {
+    "note": {
+      "en": "No commercial reference by definition: this category is for beers that fit no other style.",
+      "pt": "Sem referência comercial por definição: a categoria é para cervejas que não se encaixam em nenhum outro estilo."
+    }
+  },
+  "4B": {
+    "reference": {
+      "name": "Augustiner Oktoberfest",
+      "country": "DE"
+    }
+  },
+  "23B": {
+    "reference": {
+      "name": "Rodenbach Grand Cru",
+      "country": "BE"
+    }
+  },
+  "16D": {
+    "reference": {
+      "name": "Guinness Foreign Extra Stout",
+      "country": "IE"
+    }
+  },
+  "29A": {
+    "reference": {
+      "name": "Founders Rübæus",
+      "country": "US"
+    },
+    "note": {
+      "en": "Brazil gave the world Catharina Sour: a light, kettle-soured wheat ale with fresh fruit, recognized by the BJCP as a local style (X4) that may also be entered here.",
+      "pt": "O Brasil criou a Catharina Sour: uma ale de trigo leve, acidificada na tina, com fruta fresca, reconhecida pelo BJCP como estilo local (X4), que também pode ser inscrita aqui."
+    }
+  },
+  "23F": {
+    "reference": {
+      "name": "3 Fonteinen Schaerbeekse Kriek",
+      "country": "BE"
+    }
+  },
+  "29B": {
+    "reference": {
+      "name": "Firestone Walker Chocolate Cherry Stout",
+      "country": "US"
+    }
+  },
+  "5C": {
+    "reference": {
+      "name": "DAB Dortmunder Export",
+      "country": "DE"
+    }
+  },
+  "5A": {
+    "reference": {
+      "name": "Greif Bräu Leicht",
+      "country": "DE"
+    }
+  },
+  "5D": {
+    "reference": {
+      "name": "Jever Pilsener",
+      "country": "DE"
+    },
+    "brazilian": [
+      "Eisenbahn Pilsen"
+    ]
+  },
+  "23G": {
+    "reference": {
+      "name": "Original Ritterguts Gose",
+      "country": "DE"
+    }
+  },
+  "29D": {
+    "reference": {
+      "name": "Montegioco Open Mind",
+      "country": "IT"
+    }
+  },
+  "23E": {
+    "reference": {
+      "name": "3 Fonteinen Oude Geuze",
+      "country": "BE"
+    }
+  },
+  "21C": {
+    "reference": {
+      "name": "Hill Farmstead Susan",
+      "country": "US"
+    }
+  },
+  "4C": {
+    "reference": {
+      "name": "Ayinger Maibock",
+      "country": "DE"
+    }
+  },
+  "27A": {
+    "reference": {
+      "name": "Mahrs Bräu aU Ungespundet",
+      "country": "DE"
+    }
+  },
+  "27B": {
+    "reference": {
+      "name": "Apocalypse Brew Works 1912",
+      "country": "US"
+    }
+  },
+  "27C": {
+    "reference": {
+      "name": "Live Oak Lichtenhainer",
+      "country": "US"
+    }
+  },
+  "27D": {
+    "reference": {
+      "name": "Harveys Bloomsbury Brown Ale",
+      "country": "GB"
+    }
+  },
+  "27E": {
+    "reference": {
+      "name": "Live Oak Grodziskie",
+      "country": "US"
+    }
+  },
+  "27F": {
+    "reference": {
+      "name": "Coors Batch 19",
+      "country": "US"
+    }
+  },
+  "27G": {
+    "reference": {
+      "name": "Yuengling Porter",
+      "country": "US"
+    }
+  },
+  "27H": {
+    "reference": {
+      "name": "Thurn und Taxis Roggen",
+      "country": "DE"
+    }
+  },
+  "27I": {
+    "reference": {
+      "name": "Lammin Sahti",
+      "country": "FI"
+    }
+  },
+  "20C": {
+    "reference": {
+      "name": "North Coast Old Rasputin",
+      "country": "US"
+    },
+    "brazilian": [
+      "DUM Petroleum",
+      "Colorado Ithaca"
+    ]
+  },
+  "2B": {
+    "reference": {
+      "name": "Brooklyn Lager",
+      "country": "US"
+    }
+  },
+  "2C": {
+    "reference": {
+      "name": "Baltika #4 Original",
+      "country": "RU"
+    }
+  },
+  "2A": {
+    "reference": {
+      "name": "Corona Extra",
+      "country": "MX"
+    },
+    "brazilian": [
+      "Antarctica Original"
+    ]
+  },
+  "15C": {
+    "reference": {
+      "name": "Guinness Extra Stout",
+      "country": "IE"
+    }
+  },
+  "15A": {
+    "reference": {
+      "name": "Kilkenny Irish Beer",
+      "country": "IE"
+    },
+    "brazilian": [
+      "Way Beer Irish Red Ale"
+    ]
+  },
+  "15B": {
+    "reference": {
+      "name": "Guinness Draught",
+      "country": "IE"
+    }
+  },
+  "5B": {
+    "reference": {
+      "name": "Früh Kölsch",
+      "country": "DE"
+    },
+    "brazilian": [
+      "Eisenbahn Kölsch"
+    ]
+  },
+  "23D": {
+    "reference": {
+      "name": "Cantillon Grand Cru Bruocsella",
+      "country": "BE"
+    }
+  },
+  "6A": {
+    "reference": {
+      "name": "Paulaner Oktoberfest Märzen",
+      "country": "DE"
+    }
+  },
+  "28B": {
+    "reference": {
+      "name": "Jolly Pumpkin Oro de Calabaza",
+      "country": "US"
+    }
+  },
+  "34B": {
+    "reference": {
+      "name": "Birrificio Italiano Tipopils",
+      "country": "IT"
+    }
+  },
+  "8A": {
+    "reference": {
+      "name": "Ayinger Altbairisch Dunkel",
+      "country": "DE"
+    },
+    "brazilian": [
+      "Eisenbahn Dunkel"
+    ]
+  },
+  "4A": {
+    "reference": {
+      "name": "Augustiner Lagerbier Hell",
+      "country": "DE"
+    }
+  },
+  "16B": {
+    "reference": {
+      "name": "Anderson Valley Barney Flats Oatmeal Stout",
+      "country": "US"
+    }
+  },
+  "17B": {
+    "reference": {
+      "name": "Marston's Owd Rodger",
+      "country": "GB"
+    }
+  },
+  "11A": {
+    "reference": {
+      "name": "Fuller's Chiswick Bitter",
+      "country": "GB"
+    }
+  },
+  "23C": {
+    "reference": {
+      "name": "Liefmans Goudenband",
+      "country": "BE"
+    }
+  },
+  "6B": {
+    "reference": {
+      "name": "Schlenkerla Rauchbier Märzen",
+      "country": "DE"
+    },
+    "brazilian": [
+      "Cervejaria Bamberg Rauchbier",
+      "Eisenbahn Rauchbier"
+    ]
+  },
+  "25B": {
+    "reference": {
+      "name": "Saison Dupont",
+      "country": "BE"
+    },
+    "brazilian": [
+      "Wäls Saison de Caipira"
+    ]
+  },
+  "8B": {
+    "reference": {
+      "name": "Köstritzer Schwarzbier",
+      "country": "DE"
+    },
+    "brazilian": [
+      "Xingu Black"
+    ]
+  },
+  "14C": {
+    "reference": {
+      "name": "Belhaven Scottish Ale",
+      "country": "GB"
+    }
+  },
+  "14B": {
+    "reference": {
+      "name": "McEwan's 70/-",
+      "country": "GB"
+    }
+  },
+  "14A": {
+    "reference": {
+      "name": "McEwan's 60/-",
+      "country": "GB"
+    }
+  },
+  "29C": {
+    "reference": {
+      "name": "WeldWerks Piña Colada IPA",
+      "country": "US"
+    }
+  },
+  "21B": {
+    "reference": {
+      "name": "Ommegang Brut IPA",
+      "country": "US"
+    }
+  },
+  "32B": {
+    "reference": {
+      "name": "Fat Head's Up in Smoke",
+      "country": "US"
+    }
+  },
+  "30D": {
+    "reference": {
+      "name": "New Belgium Honey Orange Tripel",
+      "country": "US"
+    }
+  },
+  "33B": {
+    "reference": {
+      "name": "Goose Island Bourbon County Stout",
+      "country": "US"
+    }
+  },
+  "30A": {
+    "reference": {
+      "name": "Founders Breakfast Stout",
+      "country": "US"
+    },
+    "brazilian": [
+      "Colorado Demoiselle"
+    ]
+  },
+  "28D": {
+    "note": {
+      "en": "Rarely sold on its own; it is usually the base for fruited or otherwise flavored sour beers.",
+      "pt": "Raramente vendida pura; costuma ser a base de sours com frutas ou outros ingredientes."
+    }
+  },
+  "11C": {
+    "reference": {
+      "name": "Bass Ale",
+      "country": "GB"
+    }
+  },
+  "16A": {
+    "reference": {
+      "name": "Left Hand Milk Stout",
+      "country": "US"
+    },
+    "brazilian": [
+      "Caracu"
+    ]
+  },
+  "16C": {
+    "reference": {
+      "name": "Lion Stout",
+      "country": "LK"
+    }
+  },
+  "7A": {
+    "reference": {
+      "name": "Devils Backbone Vienna Lager",
+      "country": "US"
+    }
+  },
+  "17C": {
+    "reference": {
+      "name": "Traquair House Ale",
+      "country": "GB"
+    },
+    "brazilian": [
+      "Bodebrown Wee Heavy"
+    ]
+  },
+  "10A": {
+    "reference": {
+      "name": "Ayinger Bräuweisse",
+      "country": "DE"
+    },
+    "brazilian": [
+      "Eisenbahn Weizenbier"
+    ]
+  },
+  "10C": {
+    "reference": {
+      "name": "Schneider Weisse Aventinus",
+      "country": "DE"
+    },
+    "brazilian": [
+      "Eisenbahn Weizenbock"
+    ]
+  },
+  "22D": {
+    "reference": {
+      "name": "The Bruery White Oak",
+      "country": "US"
+    }
+  },
+  "28C": {
+    "reference": {
+      "name": "Russian River Supplication",
+      "country": "US"
+    }
+  },
+  "30C": {
+    "reference": {
+      "name": "Anchor Christmas Ale",
+      "country": "US"
+    }
+  },
+  "24A": {
+    "reference": {
+      "name": "Hoegaarden",
+      "country": "BE"
+    },
+    "brazilian": [
+      "Bodebrown Blanche de Curitiba"
+    ]
+  },
+  "33A": {
+    "reference": {
+      "name": "Firestone Walker Double Barrel Ale",
+      "country": "US"
+    },
+    "brazilian": [
+      "Way Beer Amburana Lager"
+    ]
+  }
+}

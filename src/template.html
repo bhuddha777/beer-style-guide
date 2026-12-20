@@ -53,6 +53,16 @@
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
   .tags span{font-size:.78rem;background:var(--accent-soft);padding:3px 9px;border-radius:999px}
   .copy{margin-left:auto;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+  .card{background:var(--bg);border-radius:12px;padding:14px 16px}
+  .card h3{margin:0 0 8px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+  .card a{color:var(--ink);font-weight:600}
+  .card .meta{color:var(--muted);font-size:.85rem;margin-top:4px}
+  .card .src{display:inline-block;font-size:.72rem;background:var(--accent-soft);border-radius:999px;padding:2px 8px;margin-top:8px}
+  .card ul{margin:4px 0 0;padding-left:18px}
+  .card .lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:10px}
+  .card .lbl:first-of-type{margin-top:0}
+  .card .note{font-size:.85rem;color:var(--muted);margin-top:10px}
   footer{color:var(--muted);font-size:.8rem;text-align:center;padding:0 20px 30px}
   footer a{color:inherit}
 </style>
@@ -80,16 +90,22 @@
 
 <script id="data-en" type="application/json">__DATA_EN__</script>
 <script id="data-pt" type="application/json">__DATA_PT__</script>
+<script id="data-recipes" type="application/json">__DATA_RECIPES__</script>
+<script id="data-refs" type="application/json">__DATA_REFS__</script>
 <script>
 // Base data (English, full records) and the Portuguese overlay (translated text fields keyed by style number).
 const STYLES = JSON.parse(document.getElementById('data-en').textContent);
 const PT = JSON.parse(document.getElementById('data-pt').textContent);
+// Reference homebrew recipe (BeerSmith Recipe Cloud) and reference commercial beers, keyed by style number.
+const RECIPES = JSON.parse(document.getElementById('data-recipes').textContent);
+const REFS = JSON.parse(document.getElementById('data-refs').textContent);
 
 const norm = s => (s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 // Search key covers both languages so "trigo" and "wheat" both find a style regardless of UI language.
 STYLES.forEach(s => {
   const p = PT[s.number] || {};
-  s._key = norm(`${s.number} ${s.name} ${s.category} ${p.category||''} ${s.tags||''}`);
+  const r = REFS[s.number] || {};
+  s._key = norm(`${s.number} ${s.name} ${s.category} ${p.category||''} ${s.tags||''} ${r.reference ? r.reference.name : ''} ${(r.brazilian||[]).join(' ')}`);
 });
 
 const UI = {
@@ -101,7 +117,12 @@ const UI = {
     found: n => `${n} style(s) found — Enter opens the first.`,
     category: 'Category', noStats: 'No numeric parameters for this style.',
     copy: 'Copy', copied: 'Copied ✓', copyTitle: 'Copy description',
-    footer: 'Data: <a href="https://www.bjcp.org/" target="_blank" rel="noopener">BJCP 2021 Style Guidelines</a> © BJCP, Inc. · Works offline, single HTML file',
+    recipe: 'Reference homebrew recipe', refs: 'Reference beers', intl: 'Classic example', br: 'Brazilian examples',
+    stars: (s,n) => n ? `${s}★ (${n} rating${n>1?'s':''})` : 'not rated yet',
+    src: { toprated: 'From BeerSmith top rated recipes', mostcommented: 'From BeerSmith most commented recipes', search: 'From a BeerSmith site-wide search' },
+    declared: 'Declared style', by: 'by', viewRecipe: 'Open on BeerSmith Recipe Cloud',
+    countries: {US:'USA',MX:'Mexico',RU:'Russia',CZ:'Czech Republic',DE:'Germany',GB:'UK',AU:'Australia',IE:'Ireland',LK:'Sri Lanka',BE:'Belgium',FR:'France',IT:'Italy',FI:'Finland'},
+    footer: 'Data: <a href="https://www.bjcp.org/" target="_blank" rel="noopener">BJCP 2021 Style Guidelines</a> © BJCP, Inc. · Recipes: <a href="https://beersmithrecipes.com/" target="_blank" rel="noopener">BeerSmith Recipe Cloud</a> (links to their authors) · Works offline, single HTML file',
     labels: {
       overallimpression:'Overall impression', aroma:'Aroma', appearance:'Appearance', flavor:'Flavor',
       mouthfeel:'Mouthfeel', comments:'Comments', history:'History',
@@ -118,7 +139,12 @@ const UI = {
     found: n => `${n} estilo(s) encontrado(s) — Enter abre o primeiro.`,
     category: 'Categoria', noStats: 'Sem parâmetros numéricos para este estilo.',
     copy: 'Copiar', copied: 'Copiado ✓', copyTitle: 'Copiar descrição',
-    footer: 'Dados: <a href="https://www.bjcp.org/" target="_blank" rel="noopener">BJCP 2021 Style Guidelines</a> © BJCP, Inc. (tradução não oficial) · Funciona offline, arquivo HTML único',
+    recipe: 'Receita caseira de referência', refs: 'Cervejas de referência', intl: 'Exemplo clássico', br: 'Exemplos brasileiros',
+    stars: (s,n) => n ? `${s}★ (${n} avaliaç${n>1?'ões':'ão'})` : 'ainda sem avaliação',
+    src: { toprated: 'Das receitas mais bem avaliadas do BeerSmith', mostcommented: 'Das receitas mais comentadas do BeerSmith', search: 'De uma busca no site todo do BeerSmith' },
+    declared: 'Estilo declarado', by: 'por', viewRecipe: 'Abrir no BeerSmith Recipe Cloud',
+    countries: {US:'EUA',MX:'México',RU:'Rússia',CZ:'República Tcheca',DE:'Alemanha',GB:'Reino Unido',AU:'Austrália',IE:'Irlanda',LK:'Sri Lanka',BE:'Bélgica',FR:'França',IT:'Itália',FI:'Finlândia'},
+    footer: 'Dados: <a href="https://www.bjcp.org/" target="_blank" rel="noopener">BJCP 2021 Style Guidelines</a> © BJCP, Inc. (tradução não oficial) · Receitas: <a href="https://beersmithrecipes.com/" target="_blank" rel="noopener">BeerSmith Recipe Cloud</a> (links para os autores) · Funciona offline, arquivo HTML único',
     labels: {
       overallimpression:'Impressão geral', aroma:'Aroma', appearance:'Aparência', flavor:'Sabor',
       mouthfeel:'Sensação na boca', comments:'Comentários', history:'História',
@@ -203,6 +229,7 @@ function show(s){
     </div>
     ${st ? `<div class="stats">${st}</div>` : `<p class="hint">${t().noStats}</p>`}
     ${sections}
+    ${extras(s)}
     ${tags ? `<div class="tags">${tags}</div>` : ''}
   </article>`;
   document.getElementById('copy').onclick = () => {
@@ -211,6 +238,28 @@ function show(s){
       ...keys.map(k=>`${L[k]}: ${field(s,k)}`)].filter(Boolean).join('\n\n');
     navigator.clipboard.writeText(txt).then(()=>{ const b=document.getElementById('copy'); b.textContent=t().copied; setTimeout(()=>b.textContent=t().copy,1500); });
   };
+}
+// Cards for the reference recipe and the reference commercial beers.
+function extras(s){
+  const r = RECIPES[s.number], ref = REFS[s.number] || {}, T = t();
+  let html = '';
+  if (r) {
+    const stats = [r.og ? 'OG ' + r.og.toFixed(3) : '', r.ibu ? r.ibu + ' IBU' : '', r.abv ? r.abv + '% ABV' : ''].filter(Boolean).join(' · ');
+    const who = [r.type, r.batch, r.author ? T.by + ' ' + esc(r.author) : ''].filter(Boolean).join(' · ');
+    html += `<div class="card"><h3>${T.recipe}</h3>
+      <a href="${esc(r.url)}" target="_blank" rel="noopener" title="${T.viewRecipe}">${esc(r.name)} ↗</a>
+      <div class="meta">${T.stars(r.stars, r.ratings)}${stats ? ' · ' + stats : ''}</div>
+      <div class="meta">${who}</div>
+      <div class="meta">${T.declared}: ${esc(r.declaredStyle)}</div>
+      <span class="src">${T.src[r.source]}</span></div>`;
+  }
+  if (ref.reference || ref.brazilian || ref.note) {
+    html += `<div class="card"><h3>${T.refs}</h3>
+      ${ref.reference ? `<div class="lbl">${T.intl}</div><div>${esc(ref.reference.name)} <span class="meta">(${T.countries[ref.reference.country] || ref.reference.country})</span></div>` : ''}
+      ${ref.brazilian ? `<div class="lbl">${T.br}</div><ul>${ref.brazilian.map(b => '<li>' + esc(b) + '</li>').join('')}</ul>` : ''}
+      ${ref.note ? `<div class="note">${esc(ref.note[lang === 'pt' ? 'pt' : 'en'])}</div>` : ''}</div>`;
+  }
+  return html ? `<div class="cards">${html}</div>` : '';
 }
 function esc(x){ return String(x).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 

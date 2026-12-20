@@ -12,6 +12,8 @@ A tiny, offline, bilingual (English / Brazilian Portuguese) lookup app for homeb
 - **Keyboard friendly**: ↑/↓ to move, Enter to open, Esc to close.
 - **Deep links**: `index.html#10C` opens a style directly.
 - **Copy button**: copies the whole description as plain text.
+- **Reference homebrew recipe** for every style, linked to the [BeerSmith Recipe Cloud](https://beersmithrecipes.com/) (see below how they were picked).
+- **Reference beers**: a classic commercial example for each style plus Brazilian examples where there is a well-known one; you can also search by beer name (`eisenbahn`, `duvel`).
 - Light and dark themes (follows your OS).
 
 ## Usage
@@ -23,6 +25,8 @@ Download `index.html` and double-click it. That's it.
 ```
 data/styles.en.json      BJCP 2021 styles (English, full records)
 data/styles.pt-BR.json   Portuguese overlay: translated text fields keyed by style number
+data/recipes.json        Reference BeerSmith recipe per style (link, rating, vitals, author)
+data/references.json     Reference commercial beers per style (classic + Brazilian)
 src/template.html        App source (HTML/CSS/JS)
 build.js                 Embeds both data files into the template → index.html
 ```
@@ -32,6 +36,16 @@ Requires Node.js (any recent version), no dependencies:
 ```
 node build.js
 ```
+
+### How the reference recipes were picked
+
+For each style, in this order:
+
+1. **Top rated**: the best rated recipe (≥ 4 stars, most ratings as tiebreak) whose declared style matches and whose OG, IBU and ABV fall inside the style's BJCP range (small tolerance). 79 styles.
+2. **Most commented**: for styles still missing, the most commented recipes list. 1 style (30B, a pumpkin ale).
+3. **Whole site**: a site-wide search sorted by rating, with a slightly wider tolerance. 36 styles, some of them not rated yet.
+
+The recipe's own declared style (sometimes from an older BJCP edition) is shown next to it. Recipes belong to their authors; the app only links to them.
 
 Style names, tags, and commercial examples stay in English, as in the official guidelines. Any field missing from the Portuguese overlay falls back to English.
 
@@ -53,6 +67,8 @@ Um aplicativo pequeno, offline e bilíngue (inglês / português do Brasil) para
 - **Teclado**: ↑/↓ navega, Enter abre, Esc fecha.
 - **Links diretos**: `index.html#10C` abre o estilo direto.
 - **Botão Copiar**: copia a descrição inteira em texto puro.
+- **Receita caseira de referência** para cada estilo, com link para o [BeerSmith Recipe Cloud](https://beersmithrecipes.com/). Primeiro entre as mais bem avaliadas, depois entre as mais comentadas e, por fim, numa busca no site todo, sempre conferindo se OG, IBU e ABV batem com o estilo.
+- **Cervejas de referência**: um exemplo comercial clássico por estilo e exemplos brasileiros quando há um conhecido; dá para buscar pelo nome da cerveja (`eisenbahn`, `duvel`).
 - Tema claro e escuro (segue o sistema).
 
 ### Como usar
@@ -71,4 +87,4 @@ Os nomes dos estilos, as tags e os exemplos comerciais ficam em inglês, como na
 
 ### Créditos e licença
 
-Os dados e textos dos estilos vêm do **[BJCP 2021 Style Guidelines](https://www.bjcp.org/)**, © Beer Judge Certification Program, Inc. A tradução para o português não é oficial nem endossada pelo BJCP. O código (template e script de build) está sob a Licença MIT; veja [LICENSE](LICENSE).
+As receitas são dos seus autores no BeerSmith Recipe Cloud; o app só aponta para elas. Os dados e textos dos estilos vêm do **[BJCP 2021 Style Guidelines](https://www.bjcp.org/)**, © Beer Judge Certification Program, Inc. A tradução para o português não é oficial nem endossada pelo BJCP. O código (template e script de build) está sob a Licença MIT; veja [LICENSE](LICENSE).
