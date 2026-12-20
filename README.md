@@ -20,6 +20,14 @@ A tiny, offline, bilingual (English / Brazilian Portuguese) lookup app for homeb
 
 Download `index.html` and double-click it. That's it.
 
+### On your phone
+
+- **Android**: download `beer-style-guide.apk` from the [latest release](https://github.com/bhuddha777/beer-style-guide/releases/latest) and open it (allow installs from your browser or file manager when asked). It is a debug-signed build, not from the Play Store.
+- **iPhone / iPad**: open the [web app](https://bhuddha777.github.io/beer-style-guide/) in Safari, tap Share → **Add to Home Screen**. It opens full screen and works offline. The release also has `beer-style-guide-unsigned.ipa`, which iOS only installs after you sign it with your own Apple ID (e.g. AltStore or Sideloadly).
+- Android users can also install the web app from Chrome (menu → **Install app**).
+
+The apps are built by [.github/workflows/mobile.yml](.github/workflows/mobile.yml) with [Capacitor](https://capacitorjs.com/): push a `v*` tag to publish a new release.
+
 ## Development
 
 ```
@@ -74,6 +82,12 @@ Um aplicativo pequeno, offline e bilíngue (inglês / português do Brasil) para
 ### Como usar
 
 Baixe o `index.html` e dê dois cliques. Pronto.
+
+#### No celular
+
+- **Android**: baixe o `beer-style-guide.apk` na [última release](https://github.com/bhuddha777/beer-style-guide/releases/latest) e abra (autorize a instalação pelo navegador ou gerenciador de arquivos quando pedir). É um build assinado com chave de debug, fora da Play Store.
+- **iPhone / iPad**: abra o [app web](https://bhuddha777.github.io/beer-style-guide/) no Safari, toque em Compartilhar → **Adicionar à Tela de Início**. Abre em tela cheia e funciona offline. A release também tem o `beer-style-guide-unsigned.ipa`, que o iOS só instala depois de assinado com o seu Apple ID (por exemplo, AltStore ou Sideloadly).
+- No Android também dá para instalar o app web pelo Chrome (menu → **Instalar app**).
 
 ### Desenvolvimento
 
